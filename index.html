@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecruitVerify | 招聘流程验证平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>RecruitVerify</h1>
+                        <span class="subtitle" data-i18n="subtitle">招聘流程验证平台 | Recruitment Process Validation</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="language-switch">
+                        <button class="lang-btn active" data-lang="zh">中文</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    <div class="validator-info" id="validatorInfo">
+                        <label for="globalJudger" data-i18n="validator_label">验证人员</label>
+                        <input type="text" id="globalJudger" data-i18n-placeholder="validator_placeholder" placeholder="请输入您的姓名">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-container">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="17,8 12,3 7,8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h2 data-i18n="upload_title">上传招聘流程文件</h2>
+                    <p data-i18n="upload_formats">支持 JSON, TXT, DOCX, PDF 格式</p>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".json,.txt,.docx,.pdf" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            <span data-i18n="select_file">选择文件</span>
+                        </button>
+                        <span class="drop-hint" data-i18n="drop_hint">或拖拽文件至此处</span>
+                    </div>
+                    <div class="file-info" id="fileInfo"></div>
+                </div>
+            </section>
+
+            <!-- Validation Section -->
+            <section class="validation-section" id="validationSection" style="display: none;">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span class="progress-label" data-i18n="progress_label">验证进度</span>
+                        <span class="progress-text" id="progressText">0 / 0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Filter & Actions -->
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">全部</button>
+                        <button class="filter-btn" data-filter="pending" data-i18n="filter_pending">待验证</button>
+                        <button class="filter-btn" data-filter="通过" data-i18n="filter_pass">已通过</button>
+                        <button class="filter-btn" data-filter="需修改" data-i18n="filter_modify">需修改</button>
+                        <button class="filter-btn" data-filter="删除" data-i18n="filter_delete">已删除</button>
+                        <button class="filter-btn" data-filter="待定" data-i18n="filter_hold">待定</button>
+                    </div>
+                    <div class="action-group">
+                        <button class="action-btn secondary" onclick="uploadNewFile()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="17,8 12,3 7,8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <span data-i18n="new_file">新文件</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="resetAllJudgements()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 12a9 9 0 019-9 9 9 0 016.36 2.64l-2.36 2.36"/>
+                                <path d="M21 12a9 9 0 01-9 9 9 9 0 01-6.36-2.64l2.36-2.36"/>
+                            </svg>
+                            <span data-i18n="reset">重置</span>
+                        </button>
+                        <button class="action-btn primary" onclick="exportData()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span data-i18n="export">导出结果</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stage Navigation -->
+                <div class="stage-nav" id="stageNav"></div>
+
+                <!-- Items Container -->
+                <div class="items-container" id="itemsContainer"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2024 RecruitVerify - <span data-i18n="footer_text">外包公司招聘验证平台</span></p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p data-i18n="loading">正在处理...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
