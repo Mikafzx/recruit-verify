@@ -1,6 +1,6 @@
-# 招聘流程验证系统 (Recruitment Process Validation Platform)
+# 流程验证系统 (Process Validation Platform)
 
-一个专为外包公司设计的招聘流程验证平台，用于验证员工经验生成的招聘流程是否与实际工作条件相符。
+流程验证平台，用于验证经验提取的招聘流程是否与实际工作情况相符。
 
 ## 功能特点
 
